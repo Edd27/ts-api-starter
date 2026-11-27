@@ -1,5 +1,5 @@
-import prisma from "../lib/prisma";
-import { Book } from "../models/book.model";
+import prisma from "../lib/prisma.ts";
+import type { Book } from "../models/book.model.ts";
 
 export class BookRepository {
   async findAllAsync(): Promise<Book[]> {

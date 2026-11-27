@@ -1,7 +1,7 @@
 import { PrismaClient } from "@prisma/client";
-import { ENV } from "../config/env";
+import { ENV } from "../config/env.ts";
 
-declare const global: Global & { prisma?: PrismaClient };
+const global = globalThis as typeof globalThis & { prisma?: PrismaClient };
 
 let prisma: PrismaClient;
 

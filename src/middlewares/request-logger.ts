@@ -1,27 +1,20 @@
 import type { Request, RequestHandler, Response } from "express";
-import { StatusCodes, getReasonPhrase } from "http-status-codes";
+import { getReasonPhrase, StatusCodes } from "http-status-codes";
 import { randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { LevelWithSilent } from "pino";
 import { type CustomAttributeKeys, type Options, pinoHttp } from "pino-http";
-import { ENV } from "../config/env";
+import { ENV } from "../config/env.ts";
 
-enum LogLevel {
-  // eslint-disable-next-line no-unused-vars
-  Fatal = "fatal",
-  // eslint-disable-next-line no-unused-vars
-  Error = "error",
-  // eslint-disable-next-line no-unused-vars
-  Warn = "warn",
-  // eslint-disable-next-line no-unused-vars
-  Info = "info",
-  // eslint-disable-next-line no-unused-vars
-  Debug = "debug",
-  // eslint-disable-next-line no-unused-vars
-  Trace = "trace",
-  // eslint-disable-next-line no-unused-vars
-  Silent = "silent",
-}
+const LogLevel = {
+  Fatal: "fatal",
+  Error: "error",
+  Warn: "warn",
+  Info: "info",
+  Debug: "debug",
+  Trace: "trace",
+  Silent: "silent",
+} as const satisfies Record<string, LevelWithSilent>;
 
 type PinoCustomProps = {
   request: Request;

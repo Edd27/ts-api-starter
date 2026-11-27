@@ -1,19 +1,24 @@
 {
   "compilerOptions": {
-    "esModuleInterop": true,
+    "erasableSyntaxOnly": true,
     "forceConsistentCasingInFileNames": true,
-    "module": "CommonJS",
+    "module": "nodenext",
     "noImplicitAny": true,
     "noUnusedLocals": true,
     "noUnusedParameters": false,
     "outDir": "./build",
     "resolveJsonModule": true,
-    "rootDir": "./",
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": "./src",
     "skipLibCheck": true,
-    "sourceMap": true,
     "strict": true,
-    "target": "ESNext"
+    "target": "esnext",
+    "types": [
+      "node"
+    ],
+    "verbatimModuleSyntax": true
   },
-  "exclude": ["src/**/*.test.ts"],
-  "include": ["src", "package.json"]
+  "include": [
+    "src"
+  ]
 }

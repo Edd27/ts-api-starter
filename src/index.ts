@@ -1,5 +1,5 @@
-import { ENV } from "./config/env";
-import { server } from "./config/http";
+import { ENV } from "./config/env.ts";
+import { server } from "./config/http.ts";
 
 function bootstrap() {
   const PORT = ENV.PORT;

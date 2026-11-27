@@ -1,5 +1,5 @@
 import { Server } from "socket.io";
-import { server } from "../config/http";
+import { server } from "../config/http.ts";
 
 export const socket = new Server(server, {
   cors: {

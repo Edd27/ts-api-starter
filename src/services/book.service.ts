@@ -1,8 +1,8 @@
-import { Book } from "@prisma/client";
+import type { Book } from "@prisma/client";
 import { StatusCodes } from "http-status-codes";
-import { logger } from "../lib/pino";
-import { ServiceResponse } from "../lib/service-response";
-import { BookRepository } from "../repositories/book.repository";
+import { logger } from "../lib/pino.ts";
+import { ServiceResponse } from "../lib/service-response.ts";
+import { BookRepository } from "../repositories/book.repository.ts";
 
 export class BookService {
   private bookRepository: BookRepository;

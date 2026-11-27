@@ -1,9 +1,9 @@
 import { OpenAPIRegistry } from "@asteasolutions/zod-to-openapi";
 import express, { type Request, type Response, type Router } from "express";
 import { z } from "zod";
-import { createApiResponse } from "../config/open-api-res-builders";
-import { ServiceResponse } from "../lib/service-response";
-import { handleServiceResponse } from "../lib/utils";
+import { createApiResponse } from "../config/open-api-res-builders.ts";
+import { ServiceResponse } from "../lib/service-response.ts";
+import { handleServiceResponse } from "../lib/utils.ts";
 
 export const healthCheckRegistry = new OpenAPIRegistry();
 export const healthCheckRouter: Router = express.Router();

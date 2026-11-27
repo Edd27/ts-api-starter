@@ -1,6 +1,6 @@
 import { StatusCodes } from "http-status-codes";
 import type { z } from "zod";
-import { ServiceResponseSchema } from "../lib/service-response";
+import { ServiceResponseSchema } from "../lib/service-response.ts";
 
 export function createApiResponse(
   schema: z.ZodTypeAny,

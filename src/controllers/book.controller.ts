@@ -1,6 +1,6 @@
-import { Request, Response } from "express";
-import { handleServiceResponse } from "../lib/utils";
-import { bookService } from "../services/book.service";
+import type { Request, Response } from "express";
+import { handleServiceResponse } from "../lib/utils.ts";
+import { bookService } from "../services/book.service.ts";
 
 export class BookController {
   public static async getBooks(_req: Request, res: Response) {
@@ -9,7 +9,7 @@ export class BookController {
   }
 
   public static async getBook(req: Request, res: Response) {
-    const id = req.params.id;
+    const id = String(req.params.id);
     const serviceResponse = await bookService.findById(id);
     handleServiceResponse(serviceResponse, res);
   }

@@ -1,4 +1,4 @@
 import { createServer } from "http";
-import expressApp from "../lib/express";
+import expressApp from "../lib/express.ts";
 
 export const server = createServer(expressApp);

@@ -1,14 +1,14 @@
 import { OpenAPIRegistry } from "@asteasolutions/zod-to-openapi";
 import express, { type Router } from "express";
 import { z } from "zod";
-import { createApiResponse } from "../config/open-api-res-builders";
-import { BookController } from "../controllers/book.controller";
-import { validateRequest } from "../lib/utils";
+import { createApiResponse } from "../config/open-api-res-builders.ts";
+import { BookController } from "../controllers/book.controller.ts";
+import { validateRequest } from "../lib/utils.ts";
 import {
   BookSchema,
   CreateBookSchema,
   GetBookSchema,
-} from "../models/book.model";
+} from "../models/book.model.ts";
 
 export const bookRegistry = new OpenAPIRegistry();
 
@@ -39,6 +39,12 @@ bookRegistry.registerPath({
   method: "post",
   path: "/books",
   tags: ["Book"],
+  request: {
+    body: {
+      required: true,
+      content: { "application/json": { schema: CreateBookSchema } },
+    },
+  },
   responses: createApiResponse(BookSchema, "Success"),
 });
 

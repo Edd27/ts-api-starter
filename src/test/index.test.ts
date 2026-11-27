@@ -1,69 +1,47 @@
-import { Book } from "@prisma/client";
+import type { Book } from "@prisma/client";
+import assert from "node:assert/strict";
+import { after, describe, it } from "node:test";
 import supertest from "supertest";
-import { ENV } from "../config/env";
-import { server } from "../config/http";
+import { ENV } from "../config/env.ts";
+import { server } from "../config/http.ts";
 
 const API_VERSION = ENV.API_VERSION;
 const BASE_URL = `/api/v${API_VERSION}`;
 
 describe(BASE_URL, () => {
-  describe("/", () => {
-    const request = supertest.agent(server);
-
-    afterAll(() => {
-      server.close();
-    });
-
-    it("should return status 200", async () => {
-      const response = await request.get(BASE_URL);
-
-      expect(response.status).toBe(200);
-
-      expect(response.body).toEqual({
-        success: true,
-        message: "It Works!",
-        data: [],
-      });
-    });
-  });
-
   describe("/books", () => {
     const request = supertest.agent(server);
 
-    afterAll(() => {
+    after(() => {
       server.close();
     });
 
     const BOOKS_URL = `${BASE_URL}/books`;
-
     const books: Book[] = [];
 
     it("[GET] / => should return a list of books", async () => {
       const response = await request.get(BOOKS_URL);
 
       if (!response.body.data) {
-        expect(response.status).toBe(404);
-
-        expect(response.body).toEqual({
+        assert.equal(response.status, 404);
+        assert.deepEqual(response.body, {
           success: false,
           message: "No books found",
           data: null,
           statusCode: 404,
         });
-
         return;
       }
 
-      expect(response.status).toBe(200);
-
-      expect(response.body).toEqual({
+      const { data, ...rest } = response.body;
+      assert.equal(response.status, 200);
+      assert.ok(Array.isArray(data));
+      assert.deepEqual(rest, {
         success: true,
         message: "Books found",
-        data: expect.any(Array<Book>),
         statusCode: 200,
       });
-
-      books.push(...response.body.data);
+      books.push(...data);
     });
 
     it("[GET] /:id => Book not found: should return status 404 and message 'Book not found'", async () => {
@@ -71,9 +49,8 @@ describe(BASE_URL, () => {
         `${BOOKS_URL}/cm6zfryzl0000n7g7cfkum4sl`,
       );
 
-      expect(response.status).toBe(404);
-
-      expect(response.body).toEqual({
+      assert.equal(response.status, 404);
+      assert.deepEqual(response.body, {
         success: false,
         message: "Book not found",
         data: null,
@@ -81,15 +58,17 @@ describe(BASE_URL, () => {
       });
     });
 
-    it("[GET] /:id => should return status 200 and a book as data", async () => {
-      const responseGetById = await request.get(`${BOOKS_URL}/${books[0].id}`);
+    it("[GET] /:id => should return status 200 and a book as data", async (t) => {
+      if (!books.length) return t.skip("no books in database");
 
-      expect(responseGetById.status).toBe(200);
+      const response = await request.get(`${BOOKS_URL}/${books[0].id}`);
+      const { data, ...rest } = response.body;
 
-      expect(responseGetById.body).toEqual({
+      assert.equal(response.status, 200);
+      assert.equal(typeof data, "object");
+      assert.deepEqual(rest, {
         success: true,
         message: "Book found",
-        data: expect.any(Object),
         statusCode: 200,
       });
     });

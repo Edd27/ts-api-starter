@@ -1,22 +1,22 @@
-import { NextFunction, Request, Response } from "express";
+import type { NextFunction, Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
-import { z, ZodError, ZodSchema } from "zod";
-import { ServiceResponse } from "./service-response";
+import { type ZodError, z } from "zod";
+import { ServiceResponse } from "./service-response.ts";
 
 export const handleServiceResponse = (
-  serviceResponse: ServiceResponse<any>,
+  serviceResponse: ServiceResponse<unknown>,
   response: Response,
 ) => {
   return response.status(serviceResponse.statusCode).send(serviceResponse);
 };
 
 export const validateRequest =
-  (schema: ZodSchema) => (req: Request, res: Response, next: NextFunction) => {
+  (schema: z.ZodType) => (req: Request, res: Response, next: NextFunction) => {
     try {
       schema.parse({ ...req.body, ...req.query, params: req.params });
       next();
     } catch (err) {
-      const errorMessage = `Invalid input: ${(err as ZodError).errors.map((e) => `${e.path.map((path) => path).join(".")}: ${e.message}`).join(", ")}`;
+      const errorMessage = `Invalid input: ${(err as ZodError).issues.map((e) => `${e.path.join(".")}: ${e.message}`).join(", ")}`;
       const statusCode = StatusCodes.BAD_REQUEST;
       const serviceResponse = ServiceResponse.failure(
         errorMessage,

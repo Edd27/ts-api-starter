@@ -1,11 +1,11 @@
 import cors from "cors";
-import express, { Application } from "express";
+import express, { type Application } from "express";
 import morgan from "morgan";
-import { openAPIRouter } from "../config/open-api-router";
-import errorHandler from "../middlewares/error-handler";
-import requestLogger from "../middlewares/request-logger";
-import router from "../routes";
-import { corsOptions } from "./cors";
+import { openAPIRouter } from "../config/open-api-router.ts";
+import errorHandler from "../middlewares/error-handler.ts";
+import requestLogger from "../middlewares/request-logger.ts";
+import router from "../routes/index.ts";
+import { corsOptions } from "./cors.ts";
 
 const app: Application = express();
 
