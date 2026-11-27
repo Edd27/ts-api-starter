@@ -1,9 +1,9 @@
-import type { Book } from "@prisma/client";
 import assert from "node:assert/strict";
 import { after, describe, it } from "node:test";
 import supertest from "supertest";
 import { ENV } from "../config/env.ts";
 import { server } from "../config/http.ts";
+import type { Book } from "../generated/prisma/client.ts";
 
 const API_VERSION = ENV.API_VERSION;
 const BASE_URL = `/api/v${API_VERSION}`;

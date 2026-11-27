@@ -23,6 +23,7 @@ export default [
       "node_modules",
       "dist",
       "build",
+      "src/generated",
       ".prettierrc.json",
       ".husky",
       ".lintstagedrc.cjs",

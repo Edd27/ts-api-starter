@@ -1,6 +1,6 @@
 import { extendZodWithOpenApi } from "@asteasolutions/zod-to-openapi";
-import type { Prisma } from "@prisma/client";
 import { z } from "zod";
+import type { Prisma } from "../generated/prisma/client.ts";
 import { commonValidations } from "../lib/utils.ts";
 
 extendZodWithOpenApi(z);

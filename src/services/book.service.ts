@@ -1,5 +1,5 @@
-import type { Book } from "@prisma/client";
 import { StatusCodes } from "http-status-codes";
+import type { Book } from "../generated/prisma/client.ts";
 import { logger } from "../lib/pino.ts";
 import { ServiceResponse } from "../lib/service-response.ts";
 import { BookRepository } from "../repositories/book.repository.ts";
