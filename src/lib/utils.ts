@@ -28,5 +28,5 @@ export const validateRequest =
   };
 
 export const commonValidations = {
-  id: z.string().cuid(),
+  id: z.cuid2(),
 };
